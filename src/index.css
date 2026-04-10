@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-brand-primary: #FFD700; /* Gold/Yellow from the image */
+  --color-brand-secondary: #1A1A1A; /* Dark background */
+  --color-brand-accent: #333333; /* Lighter dark */
+  --color-gold: #FFD700;
+  --color-gold-light: #FFF0A0;
+  --color-dark: #0A0A0A;
+  --color-neon-blue: #00D1FF;
+  --color-neon-blue-glow: rgba(0, 209, 255, 0.5);
+}
+
+@layer utilities {
+  .serif {
+    @apply font-serif;
+  }
+  .accent {
+    @apply font-display;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-brand-secondary text-white font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.neon-blue-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-[#00D1FF] via-[#70E1FF] to-[#FFFFFF];
+}
+
+.neon-blue-glow {
+  @apply shadow-[0_0_20px_rgba(0,209,255,0.3)];
+}
+
+.neon-yellow-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-[#FFD700] via-[#FFF0A0] to-[#FFFFFF];
+}
+
+.neon-yellow-glow {
+  @apply shadow-[0_0_25px_rgba(255,215,0,0.4)];
+}
+
+.neon-green-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-[#22C55E] via-[#86EFAC] to-[#FFFFFF];
+}
+
+.neon-green-glow {
+  @apply shadow-[0_0_25px_rgba(34,197,94,0.4)];
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-white to-white/60;
+}
+
+.gold-gradient {
+  @apply bg-linear-to-r from-[#FFD700] to-[#B8860B];
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

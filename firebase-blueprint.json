@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "description": "User's profile picture URL" },
+        "role": { "type": "string", "enum": ["admin", "member"], "description": "User's role in the application" },
+        "package": { "type": "string", "enum": ["Premium", "Gold"], "description": "User's subscription package" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user account was created" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Digital wedding invitation details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the invitation" },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this invitation" },
+        "slug": { "type": "string", "description": "Custom URL slug for the invitation" },
+        "templateId": { "type": "string", "description": "ID of the template used" },
+        "groomName": { "type": "string", "description": "Name of the groom" },
+        "brideName": { "type": "string", "description": "Name of the bride" },
+        "eventDate": { "type": "string", "format": "date-time", "description": "Date and time of the wedding" },
+        "location": { "type": "string", "description": "Wedding venue location" },
+        "mapsUrl": { "type": "string", "description": "Google Maps link for the venue" },
+        "musicUrl": { "type": "string", "description": "Background music URL" },
+        "gallery": { "type": "array", "items": { "type": "string" }, "description": "List of photo URLs" },
+        "story": { "type": "string", "description": "The couple's love story" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"], "description": "Current status of the invitation" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the invitation was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the invitation was last updated" }
+      },
+      "required": ["id", "ownerId", "slug", "templateId", "status"]
+    },
+    "RSVP": {
+      "title": "RSVP",
+      "description": "Guest response to an invitation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the RSVP" },
+        "invitationId": { "type": "string", "description": "ID of the invitation this RSVP is for" },
+        "name": { "type": "string", "description": "Guest's name" },
+        "attendance": { "type": "string", "enum": ["attending", "not_attending"], "description": "Whether the guest is attending" },
+        "guestsCount": { "type": "number", "description": "Number of guests attending" },
+        "message": { "type": "string", "description": "Message for the couple" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the RSVP was submitted" }
+      },
+      "required": ["id", "invitationId", "name", "attendance"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Pre-defined theme for invitations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the template" },
+        "name": { "type": "string", "description": "Template name" },
+        "description": { "type": "string", "description": "Template description" },
+        "previewUrl": { "type": "string", "description": "URL to a preview image" },
+        "gifUrl": { "type": "string", "description": "URL to a preview GIF" },
+        "demoUrl": { "type": "string", "description": "URL to a live demo" },
+        "category": { "type": "string", "description": "Template category (e.g., Modern, Classic)" },
+        "isPremium": { "type": "boolean", "description": "Whether this is a premium template" },
+        "price": { "type": "string", "description": "Price of the template" },
+        "rating": { "type": "number", "description": "Average rating" },
+        "requiredFields": { "type": "array", "items": { "type": "string" }, "description": "List of required fields for this template" }
+      },
+      "required": ["id", "name", "previewUrl"]
+    },
+    "Guest": {
+      "title": "Guest",
+      "description": "Guest list for sending invitations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier" },
+        "nama": { "type": "string", "description": "Guest name" },
+        "nomor": { "type": "string", "description": "Phone number" },
+        "jumlah": { "type": "string", "description": "Number of attendees" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "nama"]
+    },
+    "InvitationSettings": {
+      "title": "InvitationSettings",
+      "description": "User specific settings for invitations (like message template)",
+      "type": "object",
+      "properties": {
+        "messageTemplate": { "type": "string", "description": "The message template for WhatsApp/Instagram" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/guests/{guestId}": {
+      "schema": "Guest",
+      "description": "User's guest list"
+    },
+    "/users/{userId}/settings/invitation": {
+      "schema": "InvitationSettings",
+      "description": "User's invitation settings"
+    },
+    "/invitations/{invitationId}": {
+      "schema": "Invitation",
+      "description": "Digital invitations"
+    },
+    "/invitations/{invitationId}/rsvps/{rsvpId}": {
+      "schema": "RSVP",
+      "description": "RSVPs for a specific invitation"
+    },
+    "/templates/{templateId}": {
+      "schema": "Template",
+      "description": "Available invitation templates"
+    }
+  }
+}

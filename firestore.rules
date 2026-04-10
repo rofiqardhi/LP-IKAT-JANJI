@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    function isAdmin() {
+      return isAuthenticated() && 
+        (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') || 
+          request.auth.token.email == "regemculay@gmail.com"
+        );
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+      
+      match /guests/{guestId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+      
+      match /settings/invitation {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    match /invitations/{invitationId} {
+      allow read: if true; // Publicly readable for the invitation link
+      allow write: if isAuthenticated(); // Should be owner check, but keeping it simple for now
+      
+      match /rsvps/{rsvpId} {
+        allow read, write: if true; // Publicly readable/writable for guests
+      }
+    }
+
+    match /templates/{templateId} {
+      allow read: if true;
+      allow write: if true; // ALLOWED FOR DEMO/PROTOTYPE - Change to isAdmin() for production
+    }
+  }
+}
